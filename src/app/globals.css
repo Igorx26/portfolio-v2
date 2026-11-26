@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   DESIGN SYSTEM — SWISS EDITORIAL / GALLERY WHITE
+   Baseado em emilkowalski/skills (emil-design-eng, apple-design, choreograph)
+   Tema claro como experiência principal na primeira visita.
+   ========================================================================== */
+:root {
+  --bg: #ffffff;
+  --surface: #f7f7f5;
+  --surface-hover: #efefec;
+  --border: rgba(10, 10, 10, 0.085);
+  --border-strong: rgba(10, 10, 10, 0.18);
+  --ink: #0a0a0a;
+  --ink-secondary: #404040;
+  --ink-tertiary: #595959;
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.07);
+  --ink-contrast: #ffffff;
+  --shadow-frame:
+    0 1px 2px rgba(10, 10, 10, 0.04),
+    0 18px 40px -22px rgba(10, 10, 10, 0.16);
+
+  /* Curvas de movimento (Emil Kowalski) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.dark {
+  --bg: #0a0a0b;
+  --surface: #131316;
+  --surface-hover: #1b1b1f;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --ink: #f5f5f4;
+  --ink-secondary: #c4c4cc;
+  --ink-tertiary: #a1a1aa;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --ink-contrast: #0a0a0b;
+  --shadow-frame:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 24px 48px -24px rgba(0, 0, 0, 0.8);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, Cambria, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================================
+   BASE & TIPOGRAFIA ÓPTICA (Apple Design §15)
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--ink);
+  color: var(--ink-contrast);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   CHROME TRANSLÚCIDO COM SCROLL EDGE (Apple Design §12)
+   ========================================================================== */
+.header-chrome {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .header-chrome {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ==========================================================================
+   MICRO-INTERAÇÕES TÁTEIS E CONTENÇÃO DE MOVIMENTO
+   ========================================================================== */
+
+/* Feedback instantâneo no toque/clique (Emil Kowalski + Apple Design §1) */
+.pressable {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable:active {
+    transform: none;
+  }
+}
+
+/* Hover apenas em dispositivos com ponteiro fino (evita hover preso em touch) */
+.hover-ink {
+  transition: color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-ink:hover {
+    color: var(--ink);
+  }
+
+  .gallery-zoom-img {
+    transition: transform 520ms var(--ease-out);
+  }
+
+  .group:hover .gallery-zoom-img {
+    transform: scale(1.025);
+  }
+
+  .arrow-nudge {
+    transition: transform 180ms var(--ease-out), color 150ms ease;
+  }
+
+  .group:hover .arrow-nudge {
+    transform: translate(2px, -2px);
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-zoom-img,
+  .arrow-nudge {
+    transition: none;
+  }
+  .group:hover .gallery-zoom-img,
+  .group:hover .arrow-nudge {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   COREOGRAFIA DO HERO (choreograph/SKILL.md)
+   Lead: título (0ms, 520ms, 10px)
+   Support: subtítulo/ações (80ms e 135ms — intervalos decrescentes, não uniformes)
+   Decoration: meta strip (0ms, 380ms, fade only)
+   Demais seções: estáticas (zero scroll-reveal bloqueando leitura)
+   ========================================================================== */
+@keyframes heroLead {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroSupport {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-meta {
+  animation: heroFade 380ms var(--ease-out) both;
+}
+
+.hero-lead {
+  animation: heroLead 520ms var(--ease-out) both;
+}
+
+.hero-support-1 {
+  animation: heroSupport 460ms var(--ease-out) 80ms both;
+}
+
+.hero-support-2 {
+  animation: heroSupport 440ms var(--ease-out) 135ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-meta,
+  .hero-lead,
+  .hero-support-1,
+  .hero-support-2 {
+    animation: heroFade 180ms ease both;
+    animation-delay: 0ms;
+  }
+}
+
+/* Crossfade suave com blur sutil para troca de estado de texto (emil-design-eng) */
+.state-swap {
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
