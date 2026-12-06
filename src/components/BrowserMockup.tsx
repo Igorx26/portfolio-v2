@@ -6,6 +6,7 @@ interface BrowserMockupProps {
   alt: string;
   width: number;
   height: number;
+  fit?: "cover" | "contain";
   priority?: boolean;
 }
 
@@ -15,6 +16,7 @@ export function BrowserMockup({
   alt,
   width,
   height,
+  fit = "cover",
   priority = false,
 }: BrowserMockupProps) {
   return (
@@ -43,7 +45,11 @@ export function BrowserMockup({
             height={height}
             priority={priority}
             sizes="(max-width: 1024px) 100vw, 1080px"
-            className="h-full w-full object-cover object-top"
+            className={
+              fit === "contain"
+                ? "h-full w-full object-contain p-3 sm:p-5"
+                : "h-full w-full object-cover object-top"
+            }
           />
         </div>
       </div>

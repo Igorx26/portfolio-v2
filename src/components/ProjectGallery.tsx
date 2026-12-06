@@ -24,6 +24,7 @@ export function ProjectGallery({ screens, displayUrl }: ProjectGalleryProps) {
         alt={active.alt}
         width={active.width}
         height={active.height}
+        fit={active.fit}
         priority
       />
 
@@ -63,7 +64,11 @@ export function ProjectGallery({ screens, displayUrl }: ProjectGalleryProps) {
                     width={screen.width}
                     height={screen.height}
                     sizes="240px"
-                    className="h-full w-full object-cover object-top"
+                    className={
+                      screen.fit === "contain"
+                        ? "h-full w-full object-contain p-1.5"
+                        : "h-full w-full object-cover object-top"
+                    }
                   />
                 </div>
               </button>

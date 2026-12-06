@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { education, experiences, profile, skills } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { archiveProjects, featuredProjects } from "@/data/projects";
 import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectLedger } from "@/components/ProjectLedger";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 
 export default function HomePage() {
@@ -15,7 +16,9 @@ export default function HomePage() {
       <section className="pb-20 pt-12 sm:pb-28 sm:pt-20">
         <div className="hero-meta flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[var(--ink-secondary)]">
           <span>Portfólio · 2026</span>
-          <span>{profile.availability} · {profile.location}</span>
+          <span>
+            {profile.availability} · {profile.location}
+          </span>
         </div>
 
         <h1 className="hero-lead mt-10 max-w-4xl text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[var(--ink)] sm:mt-14">
@@ -47,7 +50,10 @@ export default function HomePage() {
                 className="pressable inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-5 py-2.5 text-sm font-medium text-[var(--ink)] hover:bg-[var(--surface)]"
               >
                 Ver projetos
-                <ArrowDownRight className="h-4 w-4 text-[var(--ink-tertiary)]" aria-hidden="true" />
+                <ArrowDownRight
+                  className="h-4 w-4 text-[var(--ink-tertiary)]"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </div>
@@ -61,7 +67,10 @@ export default function HomePage() {
                 className="hover-ink inline-flex items-center gap-1"
               >
                 GitHub
-                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink-tertiary)]" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 text-[var(--ink-tertiary)]"
+                  aria-hidden="true"
+                />
               </a>
               <a
                 href={profile.links.linkedin}
@@ -70,7 +79,10 @@ export default function HomePage() {
                 className="hover-ink inline-flex items-center gap-1"
               >
                 LinkedIn
-                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink-tertiary)]" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 text-[var(--ink-tertiary)]"
+                  aria-hidden="true"
+                />
               </a>
               <a
                 href={profile.links.whatsapp}
@@ -79,7 +91,10 @@ export default function HomePage() {
                 className="hover-ink inline-flex items-center gap-1"
               >
                 WhatsApp
-                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink-tertiary)]" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 text-[var(--ink-tertiary)]"
+                  aria-hidden="true"
+                />
               </a>
             </div>
             <CopyEmailButton email={profile.links.emailAddress} />
@@ -88,7 +103,7 @@ export default function HomePage() {
       </section>
 
       {/* ====================================================================
-          01 — PROJETOS SELECIONADOS
+          01 — PROJETOS SELECIONADOS + ACERVO EM LEDGER
           ==================================================================== */}
       <section
         id="projetos"
@@ -107,16 +122,21 @@ export default function HomePage() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[var(--ink-secondary)] md:col-span-5 md:justify-self-end md:text-right">
-            Sistemas em produção e projetos autorais que representam minha
-            atuação em Full-Stack, IA aplicada e frontend.
+            Sistemas Full-Stack, IA aplicada e aplicações em produção em
+            destaque, seguidos pelos demais projetos do meu portfólio.
           </p>
         </div>
 
         <div className="border-b border-[var(--border)]">
-          {projects.map((project, index) => (
+          {featuredProjects.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
+
+        <ProjectLedger
+          projects={archiveProjects}
+          startIndex={featuredProjects.length}
+        />
       </section>
 
       {/* ====================================================================
@@ -218,7 +238,10 @@ export default function HomePage() {
           </p>
         </div>
 
-        <ol className="grid grid-cols-1 border-t border-[var(--border)] md:grid-cols-2">
+        <ol
+          role="list"
+          className="grid grid-cols-1 border-t border-[var(--border)] md:grid-cols-2"
+        >
           {skills.map((skill, index) => (
             <li
               key={skill.id}
@@ -265,7 +288,7 @@ export default function HomePage() {
           <h3 className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[var(--ink-secondary)]">
             Experiência Profissional
           </h3>
-          <ol className="border-t border-[var(--border)]">
+          <ol role="list" className="border-t border-[var(--border)]">
             {experiences.map((exp) => (
               <li
                 key={`${exp.company}-${exp.period}`}
@@ -291,7 +314,10 @@ export default function HomePage() {
                   </h4>
 
                   {exp.highlights && (
-                    <ul className="mt-3 max-w-[60ch] space-y-1.5 text-sm leading-[1.65] text-[var(--ink-secondary)]">
+                    <ul
+                      role="list"
+                      className="mt-3 max-w-[60ch] space-y-1.5 text-sm leading-[1.65] text-[var(--ink-secondary)]"
+                    >
                       {exp.highlights.map((item) => (
                         <li key={item} className="flex gap-2.5">
                           <span
@@ -314,7 +340,7 @@ export default function HomePage() {
           <h3 className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[var(--ink-secondary)]">
             Formação Acadêmica &amp; Cursos
           </h3>
-          <ol className="border-t border-[var(--border)]">
+          <ol role="list" className="border-t border-[var(--border)]">
             {education.map((edu) => (
               <li
                 key={`${edu.institution}-${edu.course}`}
